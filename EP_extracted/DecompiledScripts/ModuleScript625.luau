@@ -1,0 +1,23 @@
+local v0 = {};
+sg = game.Players.Player1.PlayerGui.MinimapGui.Minimap.Frame;
+img = sg.ImageLabel;
+cry = img.crystalIcon;
+map = workspace.PartyMap;
+mappart = map.mapviewpart;
+hp = workspace.PartyMap.Players.Player1.HumanoidRootPart;
+cp = workspace.PartyMap.Collectable.PrimaryPart;
+for _ = 1, 2000 do
+    delta = mappart.MinimapCorrection.WorldCFrame:ToObjectSpace(hp.CFrame);
+    delta = Vector3.new(delta.Position.X, 0, delta.Position.Z);
+    img.Position = UDim2.new(0.5 - delta.X / mappart.XRange.Value, 0, 0.5 - delta.Z / mappart.ZRange.Value, 0);
+    delta = mappart.MinimapCorrection.WorldCFrame:ToObjectSpace(cp.CFrame);
+    delta = Vector3.new(delta.Position.X, 0, delta.Position.Z);
+    cry.Position = UDim2.new(0.5 + delta.X / mappart.XRange.Value / 2, 0, 0.5 + delta.Z / mappart.ZRange.Value / 2, 0);
+    local l_WorldPosition_0 = mappart.MinimapCorrection.WorldPosition;
+    local v3 = Vector3.new(l_WorldPosition_0.X, 0, l_WorldPosition_0.Z);
+    local _ = math.asin(((Vector3.new(hp.Position.X, 0, hp.Position.Z) - v3).Unit:Dot(hp.CFrame.LookVector)));
+    sg.marker.Rotation = -hp.Orientation.Y;
+    task.wait(0.016666666666666666);
+    print("r");
+end;
+return v0;
