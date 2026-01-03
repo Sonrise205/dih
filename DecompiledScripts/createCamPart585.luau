@@ -1,0 +1,12 @@
+local l_Part_0 = Instance.new("Part");
+l_Part_0.Name = "camPart";
+l_Part_0.Size = Vector3.new(0.5, 0.5, 0.5, 0);
+l_Part_0.Anchored = true;
+l_Part_0.CanTouch = false;
+l_Part_0.CanCollide = false;
+l_Part_0.CanQuery = false;
+l_Part_0.CFrame = workspace.CurrentCamera.CFrame;
+l_Part_0.Parent = workspace;
+local v1 = game:GetService("Selection"):Get()[1];
+workspace.CurrentCamera.CFrame = v1.CFrame;
+workspace.CurrentCamera.Focus = v1.CFrame * CFrame.new(0, 0, -1);
